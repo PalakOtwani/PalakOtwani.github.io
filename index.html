@@ -1,0 +1,363 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Palak Otwani | Digital Space</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg: #11110f;
+  --card: #191916;
+  --cream: #eee5d2;
+  --gold: #b8a783;
+  --muted: #a49b88;
+  --line: #494334;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--cream);
+  font-family: 'DM Sans', sans-serif;
+}
+
+.container {
+  max-width: 1250px;
+  width: 90%;
+  margin: auto;
+}
+
+header {
+  padding: 24px 0;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.brand {
+  font-family: 'Playfair Display', serif;
+  font-size: 27px;
+  font-weight: 700;
+}
+
+.brand small {
+  display: block;
+  font: 10px 'DM Sans', sans-serif;
+  letter-spacing: 2px;
+  color: var(--muted);
+  margin-top: 5px;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 22px;
+}
+
+nav a {
+  color: var(--cream);
+  text-decoration: none;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+nav a:hover { color: var(--gold); }
+
+.topline {
+  display: flex;
+  justify-content: space-between;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+.hero {
+  text-align: center;
+  padding: 75px 10px 35px;
+}
+
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(38px, 6vw, 65px);
+  line-height: 1.12;
+  margin: 0;
+}
+
+.hero h1 em { font-weight: 500; }
+
+.hero p {
+  color: var(--muted);
+  letter-spacing: 1px;
+  font-size: 12px;
+  margin-top: 22px;
+}
+
+.filters {
+  display: flex;
+  justify-content: center;
+  gap: 9px;
+  flex-wrap: wrap;
+  margin: 30px 0;
+}
+
+.filters span {
+  border: 1px solid var(--line);
+  border-radius: 30px;
+  padding: 9px 15px;
+  font-size: 10px;
+  color: var(--cream);
+}
+
+.featured {
+  background: var(--cream);
+  color: #211e18;
+  border-radius: 10px;
+  display: grid;
+  grid-template-columns: 1.3fr 0.7fr;
+  overflow: hidden;
+  margin: 25px 0;
+}
+
+.feature-main { padding: 32px; }
+
+.eyebrow {
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+.feature-main h2 {
+  font: 600 38px 'Playfair Display', serif;
+  margin: 15px 0 8px;
+}
+
+.feature-main p {
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.read {
+  display: inline-block;
+  background: #171714;
+  color: white;
+  padding: 12px 19px;
+  border-radius: 5px;
+  text-decoration: none;
+  font-size: 12px;
+  margin-top: 10px;
+}
+
+.feature-side {
+  border-left: 1px solid #c8b99b;
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+}
+
+.monogram {
+  font: 65px 'Playfair Display', serif;
+}
+
+.feature-side p {
+  font: italic 14px 'Playfair Display', serif;
+}
+
+.collections {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin: 18px 0 35px;
+}
+
+.collection {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 23px;
+  transition: 0.25s;
+}
+
+.collection:hover {
+  border-color: var(--gold);
+  transform: translateY(-3px);
+}
+
+.collection h3 {
+  font: 600 21px 'Playfair Display', serif;
+  margin: 0 0 12px;
+  color: var(--gold);
+}
+
+.collection p {
+  font-size: 12px;
+  line-height: 1.7;
+  color: var(--muted);
+  min-height: 42px;
+}
+
+.collection a {
+  color: var(--cream);
+  font-size: 12px;
+  text-decoration: none;
+}
+
+footer {
+  border-top: 1px solid var(--line);
+  padding: 25px 0;
+  text-align: center;
+}
+
+.footer-title {
+  font: 600 22px 'Playfair Display', serif;
+  letter-spacing: 1px;
+}
+
+footer p {
+  color: var(--muted);
+  font-size: 10px;
+  margin-top: 18px;
+}
+
+@media(max-width:750px) {
+  header { justify-content: center; text-align: center; }
+  nav { justify-content: center; gap: 13px; }
+  .topline { justify-content: center; text-align: center; }
+  .topline span:last-child { display: none; }
+  .featured { grid-template-columns: 1fr; }
+  .feature-side { border-left: 0; border-top: 1px solid #c8b99b; }
+  .collections { grid-template-columns: 1fr 1fr; }
+  .hero { padding-top: 55px; }
+}
+
+@media(max-width:450px) {
+  .collections { grid-template-columns: 1fr; }
+  .feature-main { padding: 24px; }
+  .feature-main h2 { font-size: 32px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<header>
+  <div class="brand">
+    PALAK OTWANI.
+    <small>MY DIGITAL SPACE — EST. 2026</small>
+  </div>
+
+  <nav>
+    <a href="#archive">01 / ARCHIVE</a>
+    <a href="#ai">02 / AI LIBRARY</a>
+    <a href="#essays">03 / ESSAYS</a>
+    <a href="#collections">04 / COLLECTIONS</a>
+    <a href="#about">05 / ABOUT</a>
+  </nav>
+</header>
+
+<div class="topline">
+  <span>● LIVE FROM GITHUB</span>
+  <span>A PERSONAL DIGITAL LIBRARY & RESEARCH SPACE</span>
+  <span>PERSONAL DIGITAL LIBRARY</span>
+</div>
+
+<section class="hero" id="about">
+  <h1>
+    Curious about <em>everything.</em><br>
+    Exploring a <em>little bit of it.</em>
+  </h1>
+  <p>AI, LAW, LIFESTYLE, FITNESS, IDEAS AND EVERYTHING IN BETWEEN.</p>
+</section>
+
+<div class="filters">
+  <span>ALL ARCHIVES</span>
+  <span>01 / AI & SYSTEMS</span>
+  <span>02 / LAW & ETHICS</span>
+  <span>03 / LIFESTYLE</span>
+  <span>04 / HEALTH & FITNESS</span>
+  <span>05 / FIELD NOTES</span>
+</div>
+
+<section class="featured" id="ai">
+  <div class="feature-main">
+    <div class="eyebrow">START EXPLORING · A GUIDE TO AI</div>
+    <h2>AI ABCs</h2>
+    <p>
+      Understanding artificial intelligence without the jargon.
+      A foundational, human-centred introduction to AI,
+      language models and everyday augmentation.
+    </p>
+    <a href="#collections" class="read">Explore AI Library ↗</a>
+  </div>
+
+  <div class="feature-side">
+ <div class="eyebrow">START HERE · FEATURED GUIDE</div>
+    <div class="monogram">P O</div>
+    <p>“Curiosity is a wonderful place to begin.”</p>
+    <div class="eyebrow">AI · LAW · IDEAS · EVERYTHING</div>
+  </div>
+</section>
+
+<section class="collections" id="collections">
+
+  <div class="collection">
+    <h3>01 / AI Resources</h3>
+    <p>Curated AI tools, courses, research and resources worth exploring.</p>
+    <a href="#ai">Explore Resources ↗</a>
+  </div>
+
+  <div class="collection">
+    <h3>02 / Prompt Library</h3>
+    <p>Practical prompts, workflows and experiments with AI.</p>
+    <a href="#ai">Explore Prompts ↗</a>
+  </div>
+
+  <div class="collection">
+    <h3>03 / Tool Guides</h3>
+    <p>Hands-on tutorials and guides to tools I explore and use.</p>
+    <a href="#ai">Browse Guides ↗</a>
+  </div>
+
+  <div class="collection" id="essays">
+    <h3>04 / The Fine Print</h3>
+    <p>Exploring the intersection of law, technology, policy and society.</p>
+    <a href="#essays">Read Essays ↗</a>
+  </div>
+
+  <div class="collection">
+    <h3>05 / Lifestyle & Fitness</h3>
+    <p>Fitness, everyday discoveries, routines and personal experiments.</p>
+    <a href="#about">Explore More ↗</a>
+  </div>
+
+  <div class="collection">
+    <h3>06 / Field Notes</h3>
+    <p>Ideas, observations, things I'm learning and everything in between.</p>
+    <a href="#about">Read Notes ↗</a>
+  </div>
+
+</section>
+
+<footer>
+  <div class="footer-title">
+    A LITTLE BIT OF EVERYTHING. ALWAYS LEARNING.
+  </div>
+  <p>PALAK OTWANI © 2026 · BUILT WITH GITHUB PAGES</p>
+</footer>
+
+</div>
+</body>
+</html>
