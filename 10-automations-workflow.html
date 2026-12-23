@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>10 Automations — The Full Workflow | Palak Otwani</title>
+<meta name="description" content="You commented AUTOMATE — here is the full workflow. 10 boring tasks to automate with Claude + ChatGPT, with copy-paste prompts for each one." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,500;1,600&family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#f3ede0; --bg2:#ece2cd; --card:#fffdf7; --ink:#1e1a16; --muted:#6b5d4a;
+    --brown:#8a6d3b; --accent:#b0844a; --line:#d2c4a8; --pill:#1e1a16; --pill-ink:#f3ede0;
+    --code-bg:#241e17; --code-ink:#f0e6d2; --ok:#3f7a4e;
+    --shadow:0 10px 30px rgba(60,45,20,.10);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#171310; --bg2:#1f1913; --card:#221c16; --ink:#f3ede0; --muted:#b8a888;
+      --brown:#d0a35e; --accent:#d0a35e; --line:#3d3327; --pill:#f3ede0; --pill-ink:#1e1a16;
+      --code-bg:#100d0a; --code-ink:#f0e6d2; --ok:#7fc48f;
+      --shadow:0 10px 30px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{transition:none!important} }
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Montserrat",system-ui,-apple-system,"Segoe UI",sans-serif;
+    font-size:16px; line-height:1.55;
+    padding-bottom:calc(84px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+  }
+  .wrap{max-width:880px;margin:0 auto;padding:0 20px}
+  a{color:inherit}
+  button{font:inherit;cursor:pointer;min-height:44px}
+  :focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+
+  /* ---------- hero ---------- */
+  .hero{border-bottom:2px solid var(--line);background:linear-gradient(180deg,var(--bg2),var(--bg));padding:44px 0 36px}
+  .topline{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
+    font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--brown);
+    border-bottom:1px solid var(--line);padding-bottom:14px}
+  .kicker{margin:34px 0 10px;font-size:13px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--brown)}
+  h1{font-family:"Playfair Display",Georgia,serif;font-weight:800;line-height:1.02;
+     font-size:clamp(42px,9vw,76px);margin:0 0 16px;letter-spacing:-.01em}
+  h1 em{font-style:italic;font-weight:600;color:var(--brown)}
+  .lede{font-size:clamp(16px,2.6vw,19px);color:var(--muted);max-width:38em;margin:0 0 8px;font-weight:500}
+  .byline{font-weight:700;margin:18px 0 26px}
+  .byline span{color:var(--muted);font-weight:500}
+  .cta-row{display:flex;gap:12px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:9px;text-decoration:none;font-weight:800;font-size:15px;
+    padding:13px 20px;border-radius:999px;border:2px solid var(--ink);min-height:48px;transition:transform .15s ease,background .15s ease}
+  .btn:active{transform:scale(.98)}
+  .btn.solid{background:var(--pill);color:var(--pill-ink)}
+  .btn.ghost{background:transparent;color:var(--ink)}
+  .btn svg{width:18px;height:18px;flex:none}
+  .hero-note{margin:16px 0 0;font-size:13.5px;color:var(--muted);font-weight:500}
+
+  /* ---------- sections ---------- */
+  section{padding:38px 0 6px}
+  h2{font-family:"Playfair Display",Georgia,serif;font-size:clamp(28px,5.4vw,40px);line-height:1.1;margin:0 0 10px;font-weight:800}
+  .sub{color:var(--muted);font-weight:500;max-width:40em;margin:0 0 22px}
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  .step{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:var(--shadow)}
+  .step b{display:block;font-family:"Playfair Display",Georgia,serif;font-size:30px;line-height:1;color:var(--brown);margin-bottom:8px}
+  .step h3{margin:0 0 5px;font-size:15px;font-weight:800}
+  .step p{margin:0;font-size:13.5px;color:var(--muted);font-weight:500}
+  .honest{margin-top:14px;border:1px dashed var(--accent);border-radius:16px;padding:16px 18px;font-size:14.5px;font-weight:500;background:var(--card)}
+  .honest b{font-weight:800}
+
+  /* ---------- toolbar ---------- */
+  .toolbar{position:sticky;top:0;z-index:20;background:var(--bg);padding:16px 0 12px;border-bottom:1px solid var(--line)}
+  .toolbar-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .chip{border:2px solid var(--line);background:var(--card);color:var(--ink);font-weight:800;font-size:13.5px;
+    padding:9px 16px;border-radius:999px;min-height:44px}
+  .chip[aria-pressed="true"]{background:var(--pill);color:var(--pill-ink);border-color:var(--pill)}
+  .progress{margin-left:auto;font-weight:800;font-size:13.5px;color:var(--brown);white-space:nowrap}
+  .bar{height:8px;border-radius:99px;background:var(--bg2);border:1px solid var(--line);margin-top:12px;overflow:hidden}
+  .bar i{display:block;height:100%;width:0;background:var(--accent);border-radius:99px;transition:width .35s ease}
+  .contents{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+  .contents a{font-size:12.5px;font-weight:700;text-decoration:none;border:1px solid var(--line);background:var(--card);
+    padding:8px 12px;border-radius:999px;min-height:36px;display:inline-flex;align-items:center}
+  .contents a b{color:var(--brown);margin-right:6px}
+
+  /* ---------- automation cards ---------- */
+  .card{background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);
+    padding:26px;margin:22px 0;scroll-margin-top:150px}
+  .card.done{border-color:var(--ok)}
+  .card-head{display:flex;gap:18px;align-items:flex-start}
+  .num{font-family:"Playfair Display",Georgia,serif;font-weight:800;font-size:clamp(52px,10vw,76px);line-height:.9;color:var(--ink)}
+  .card.done .num{color:var(--ok)}
+  .card-head .meta{flex:1;min-width:0;padding-top:6px}
+  .when{display:inline-block;background:var(--pill);color:var(--pill-ink);font-size:11.5px;font-weight:800;
+    letter-spacing:.1em;text-transform:uppercase;padding:6px 12px;border-radius:999px;margin-bottom:10px}
+  .card h3{font-family:"Playfair Display",Georgia,serif;font-size:clamp(26px,5vw,36px);line-height:1.08;margin:0 0 8px;font-weight:800}
+  .desc{color:var(--muted);font-weight:500;margin:0;max-width:36em}
+  .io{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:20px 0 0}
+  .io div{border-top:1px solid var(--line);padding-top:10px}
+  .io span{display:block;font-size:11px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:var(--brown);margin-bottom:4px}
+  .io p{margin:0;font-size:14px;font-weight:600}
+  .prompt-label{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:22px 0 10px;flex-wrap:wrap}
+  .prompt-label span{font-size:11px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:var(--brown)}
+  .copy-btn{background:var(--pill);color:var(--pill-ink);border:2px solid var(--pill);font-weight:800;font-size:13.5px;
+    padding:9px 18px;border-radius:999px;min-height:44px}
+  .copy-btn.copied{background:var(--ok);border-color:var(--ok);color:#fff}
+  pre{margin:0;background:var(--code-bg);color:var(--code-ink);border-radius:16px;padding:18px;
+    font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:13.5px;line-height:1.65;
+    white-space:pre-wrap;word-break:break-word}
+  .card-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:18px;flex-wrap:wrap}
+  .tip{font-size:13.5px;color:var(--muted);font-weight:500;max-width:34em;margin:0}
+  .tip b{color:var(--ink)}
+  .done-btn{background:transparent;border:2px solid var(--line);color:var(--ink);font-weight:800;font-size:13.5px;
+    padding:9px 18px;border-radius:999px;min-height:44px;white-space:nowrap}
+  .card.done .done-btn{background:var(--ok);border-color:var(--ok);color:#fff}
+  .hidden{display:none!important}
+
+  /* ---------- starter + footer ---------- */
+  .starter{background:var(--pill);color:var(--pill-ink);border-radius:22px;padding:30px;margin:34px 0 8px}
+  .starter h2{color:inherit}
+  .starter p{font-weight:500;opacity:.88;max-width:38em;margin:0 0 18px}
+  .starter ol{margin:0;padding-left:22px;font-weight:700;line-height:2}
+  .starter a{color:inherit}
+  footer{padding:40px 0 30px;text-align:center}
+  footer .big{font-family:"Playfair Display",Georgia,serif;font-size:clamp(28px,6vw,44px);font-weight:800;line-height:1.12;margin:0 0 12px}
+  footer p{color:var(--muted);font-weight:500;max-width:34em;margin:0 auto 22px}
+  .cta-row.center{justify-content:center}
+  .credit{margin-top:30px;font-size:12.5px;color:var(--muted);font-weight:500;border-top:1px solid var(--line);padding-top:18px}
+
+  /* ---------- sticky bottom bar + toast ---------- */
+  .bottombar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--card);
+    border-top:1px solid var(--line);box-shadow:0 -8px 24px rgba(0,0,0,.08);
+    padding:10px 16px calc(10px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)))}
+  .bottombar-in{max-width:880px;margin:0 auto;display:flex;align-items:center;gap:12px}
+  .bottombar .who{flex:1;min-width:0}
+  .bottombar .who b{display:block;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .bottombar .who span{font-size:12.5px;color:var(--muted);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+  .bottombar .btn{padding:11px 18px;font-size:14px}
+  .toast{position:fixed;left:50%;bottom:calc(96px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+    transform:translate(-50%,16px);background:var(--pill);color:var(--pill-ink);font-weight:800;font-size:14px;
+    padding:12px 20px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;z-index:40;
+    max-width:calc(100vw - 32px);text-align:center}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+
+  @media (max-width:680px){
+    .steps{grid-template-columns:1fr 1fr}
+    .io{grid-template-columns:1fr}
+    .card{padding:20px}
+    .card-head{gap:14px}
+    .progress{margin-left:0;width:100%}
+    .bottombar .who span{display:none}
+  }
+  @media print{
+    .bottombar,.toast,.toolbar,.copy-btn,.done-btn,.cta-row{display:none!important}
+    body{padding-bottom:0;background:#fff}
+    .card{box-shadow:none;break-inside:avoid}
+    pre{background:#f4f0e6;color:#1e1a16;border:1px solid #d2c4a8}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="topline"><span>Palak Otwani</span><span>Automate your week</span></div>
+    <p class="kicker">You commented “AUTOMATE” — here it is</p>
+    <h1>10 boring tasks.<br /><em>Zero boring work.</em></h1>
+    <p class="lede">The full workflow from the reel: every automation, when it runs, what to give it, and the exact prompt to copy into Claude or ChatGPT. No fluff — steal the list and set up your first one today.</p>
+    <p class="byline">By Palak Otwani <span>· @palakotwani_ · learning AI in public, building my life on my own terms</span></p>
+    <div class="cta-row">
+      <a class="btn solid" href="https://www.instagram.com/palakotwani_/" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.15" fill="currentColor" stroke="none"/></svg>
+        Follow on Instagram
+      </a>
+      <a class="btn ghost" href="https://github.com/palakotwani" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 15l6-6"/><path d="M11 5.5l1.2-1.2a4.24 4.24 0 0 1 6 6L17 11.5"/><path d="M13 18.5l-1.2 1.2a4.24 4.24 0 0 1-6-6L7 12.5"/></svg>
+        Follow on GitHub
+      </a>
+      <button class="btn ghost" id="downloadAll" type="button">↓ Download all 10 prompts</button>
+    </div>
+    <p class="hero-note">Works with Claude + ChatGPT. Every prompt below is copy-paste ready — just replace the [brackets].</p>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section aria-labelledby="how">
+    <h2 id="how">How each automation works</h2>
+    <p class="sub">Same four steps for all ten. Set one up in about two minutes, then it repeats on its schedule.</p>
+    <div class="steps">
+      <div class="step"><b>1</b><h3>Copy the prompt</h3><p>Tap “Copy prompt” on any automation below.</p></div>
+      <div class="step"><b>2</b><h3>Make it yours</h3><p>Replace every [bracket] with your details — your role, your tools, your timings.</p></div>
+      <div class="step"><b>3</b><h3>Paste + connect</h3><p>Paste into Claude or ChatGPT. Connect the app it mentions (email, calendar, Drive…) or upload/paste the content yourself.</p></div>
+      <div class="step"><b>4</b><h3>Put it on repeat</h3><p>Ask it to run on the schedule in the prompt — or save the chat and re-run it at that time each day/week.</p></div>
+    </div>
+    <div class="honest"><b>One honest note:</b> AI can only automate what it can reach. If your plan doesn’t connect to your inbox or calendar, paste or upload that content when you run the prompt — the thinking, sorting and drafting still happens for you. Start manual, connect later.</div>
+  </section>
+
+  <section aria-labelledby="list">
+    <h2 id="list">The 10 automations</h2>
+    <p class="sub">Filter by rhythm, jump straight to one, and tick them off as you set them up.</p>
+
+    <div class="toolbar">
+      <div class="toolbar-row" role="group" aria-label="Filter automations">
+        <button class="chip" type="button" data-filter="all" aria-pressed="true">All 10</button>
+        <button class="chip" type="button" data-filter="daily" aria-pressed="false">Daily</button>
+        <button class="chip" type="button" data-filter="weekly" aria-pressed="false">Weekly</button>
+        <button class="chip" type="button" data-filter="monthly" aria-pressed="false">Monthly</button>
+        <button class="chip" type="button" data-filter="ondemand" aria-pressed="false">Before calls</button>
+        <span class="progress" id="progressText">0 / 10 set up</span>
+      </div>
+      <div class="bar" aria-hidden="true"><i id="progressBar"></i></div>
+      <nav class="contents" id="contents" aria-label="Jump to an automation"></nav>
+    </div>
+
+    <div id="cards"></div>
+  </section>
+
+  <div class="starter">
+    <h2>Don’t do all 10 today.</h2>
+    <p>That’s how automations die. This week, set up just these three — they cover your mornings, your Mondays and your evenings. Add one more every week after.</p>
+    <ol>
+      <li><a href="#auto-1">01 · Inbox, sorted by 7 AM</a> — start the day already caught up</li>
+      <li><a href="#auto-4">04 · Monday, mapped out</a> — walk into the week knowing your priorities</li>
+      <li><a href="#auto-6">06 · Your day, wrapped up</a> — close the day in two minutes</li>
+    </ol>
+  </div>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="big">Part 2 is coming.<br />Don’t miss it.</p>
+    <p>I’m figuring out AI, work and life in public — one system at a time. Follow along and steal every workflow I share.</p>
+    <div class="cta-row center">
+      <a class="btn solid" href="https://www.instagram.com/palakotwani_/" target="_blank" rel="noopener">Follow @palakotwani_ on Instagram</a>
+      <a class="btn ghost" href="https://github.com/palakotwani" target="_blank" rel="noopener">Follow me on GitHub</a>
+      <a class="btn ghost" href="https://palakotwani.github.io/" target="_blank" rel="noopener">My website</a>
+    </div>
+    <p class="credit">Workflow by Palak Otwani · Built for everyone who commented AUTOMATE</p>
+  </div>
+</footer>
+
+<div class="bottombar">
+  <div class="bottombar-in">
+    <div class="who"><b>Palak Otwani</b><span>@palakotwani_ · AI, work &amp; life — in public</span></div>
+    <button class="btn ghost" id="copyAll" type="button">Copy all 10</button>
+    <a class="btn solid" href="https://www.instagram.com/palakotwani_/" target="_blank" rel="noopener">Follow</a>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+var AUTOMATIONS = [
+  {
+    n:"01", cat:"daily", when:"7 AM · Daily", title:"Inbox, sorted by 7 AM",
+    desc:"Sort emails, flag urgent messages and draft replies before your day begins — so you open your inbox to a plan, not a pile.",
+    give:"Your unread emails (connected inbox, or paste/upload them)",
+    get:"Priority list + ready-to-send reply drafts",
+    tip:"<b>Tip:</b> Tell it who your VIP senders are — those always go to the top.",
+    prompt:"Every weekday at 7 AM, go through my unread emails from the last 24 hours and sort them into three groups:\n\n1. URGENT — needs my reply today. For each: sender, one-line summary, and a ready-to-send draft reply in my voice (polite, short, direct).\n2. IMPORTANT, NOT URGENT — summarise in one line each and suggest when I should handle it.\n3. READ LATER / FYI — just list the subject lines.\n\nAlways flag anything from [your VIP names/roles, e.g. my manager, clients, family] as urgent. I work as [your role]. Never send anything — drafts only, I approve everything."
+  },
+  {
+    n:"02", cat:"weekly", when:"Mon 8 AM · Weekly", title:"Your weekly meeting prep",
+    desc:"Every Monday at 8 AM, get a concise brief for each meeting — open items, past decisions and talking points, ready before you walk in.",
+    give:"This week's calendar + notes from last week's meetings",
+    get:"One short brief per meeting",
+    tip:"<b>Tip:</b> Paste last week's notes once — it will pull open items from them every week.",
+    prompt:"Every Monday at 8 AM, prepare me for this week's meetings. Here is my calendar: [paste your calendar / connect it]. Here are my notes from last week: [paste notes].\n\nFor each meeting, give me a brief with:\n- Who's attending and why we're meeting (one line)\n- Open items carried over from last time\n- Decisions already made, so we don't re-discuss them\n- 3 talking points I should raise\n- Anything I need to prepare or bring\n\nKeep each brief under 120 words. End with one list: everything I must do before my first meeting."
+  },
+  {
+    n:"03", cat:"weekly", when:"Fri 5 PM · Weekly", title:"Friday file reset",
+    desc:"Every Friday at 5 PM, organise your Downloads by type and clear out what's older than 60 days. A clean desktop, every single week.",
+    give:"A list/screenshot of your Downloads folder (or the folder itself, if connected)",
+    get:"A sorting plan + a ready-to-run script you approve first",
+    tip:"<b>Tip:</b> Always review the delete list before running anything. AI plans, you approve.",
+    prompt:"Every Friday at 5 PM, help me reset my Downloads folder. Here is what's in it: [paste file list / upload a screenshot / connect the folder].\n\n1. Sort everything into: Documents, Images, Videos, Installers, Spreadsheets, Other.\n2. Flag files older than 60 days and anything that looks like a duplicate — list them separately, do NOT delete yet.\n3. Give me a simple script for [Windows PowerShell / Mac Terminal] that creates those folders and moves the files, so I can review it and run it myself.\n\nShow me the full plan first and wait for my approval before giving me the final script."
+  },
+  {
+    n:"04", cat:"weekly", when:"Mon 7:30 AM · Weekly", title:"Monday, mapped out",
+    desc:"At 7:30 AM, get your calendar, open tasks and priorities in one morning brief — your whole week on one screen.",
+    give:"Your calendar + open task list",
+    get:"One-page Monday brief with your top 3 priorities",
+    tip:"<b>Tip:</b> This is the best first automation. Two minutes, every Monday, huge clarity.",
+    prompt:"Every Monday at 7:30 AM, map out my week. Here is my calendar: [paste / connect]. Here are my open tasks: [paste your task list]. My main goal right now is [your current goal].\n\nGive me:\n- My week at a glance: meetings and deadlines, day by day\n- My TOP 3 priorities for the week, ranked, with one line on why each matters\n- Tasks that don't serve those priorities — suggest what to drop, delegate or delay\n- One small win I can finish today before noon\n\nKeep it to one screen. Be direct — if my week is overloaded, say so."
+  },
+  {
+    n:"05", cat:"monthly", when:"1st of month · Monthly", title:"Expenses, organised",
+    desc:"On the first day of every month, turn a month of receipts into a clean sheet — vendors, amounts, categories, totals. Done.",
+    give:"Photos/screenshots of receipts, or a bank/card statement export",
+    get:"A tidy expense table + category totals",
+    tip:"<b>Tip:</b> Keep one phone album called “Receipts” and dump everything there all month.",
+    prompt:"On the 1st of every month, organise my expenses. Here are last month's receipts / statement: [upload photos or paste the export].\n\nCreate a table with columns: Date | Vendor | Amount | Category | Notes.\nUse these categories: [e.g. Food, Travel, Software & Tools, Work, Home, Health, Other].\n\nThen give me:\n- Total spent, and totals per category\n- My 5 biggest expenses\n- Any subscriptions I might have forgotten about\n- One honest observation about where my money went\n\nFlag anything you couldn't read instead of guessing the amount."
+  },
+  {
+    n:"06", cat:"daily", when:"6 PM · Daily", title:"Your day, wrapped up",
+    desc:"At 6 PM, capture what's done, what's in progress and what's next — a two-minute shutdown ritual that empties your head.",
+    give:"A quick brain-dump of your day (voice note transcript works great)",
+    get:"A clean daily log + tomorrow's starting point",
+    tip:"<b>Tip:</b> Just talk for 60 seconds and paste the transcript. Messy input is fine.",
+    prompt:"Every weekday at 6 PM, wrap up my day. Here's my brain-dump of today: [paste notes / voice-note transcript].\n\nTurn it into a daily work log:\n- DONE today (with anything worth remembering)\n- IN PROGRESS (and exactly where I left it)\n- BLOCKED (and who/what I'm waiting on)\n- TOMORROW: my first task, plus anything time-sensitive\n\nKeep it short and factual. If I mentioned a win, put it at the top — I want to end the day seeing progress."
+  },
+  {
+    n:"07", cat:"weekly", when:"Sun 4 PM · Weekly", title:"One article. Eight posts.",
+    desc:"Every Sunday at 4 PM, reshape one article, video or idea into eight social posts — a week of content from one piece of thinking.",
+    give:"One article, transcript, or even rough notes",
+    get:"8 ready-to-post drafts across platforms",
+    tip:"<b>Tip:</b> Feed it your own notes, not just links — your voice is the whole point.",
+    prompt:"Every Sunday at 4 PM, turn one piece of content into eight social posts. Here it is: [paste article / transcript / your notes].\n\nMy audience is [who you create for] and my voice is [e.g. direct, warm, no jargon, Hinglish where natural].\n\nCreate:\n- 3 Instagram captions (one story-led, one list-style, one question that invites comments)\n- 2 Threads/X posts (short, opinionated, easy to reply to)\n- 2 LinkedIn posts (professional, one lesson + one story)\n- 1 reel hook + 30-second script outline\n\nEvery post must stand alone, start with a strong first line, and end with a reason to follow me for more. No generic AI-sounding phrases."
+  },
+  {
+    n:"08", cat:"daily", when:"Daily digest", title:"Slack, summarised",
+    desc:"Get a daily digest of long threads — the decisions and actions, not the whole chat. Catch up in two minutes, not forty.",
+    give:"Exported/pasted Slack (or WhatsApp/Teams) threads",
+    get:"Decisions, action items and anything needing your reply",
+    tip:"<b>Tip:</b> Works just as well for long WhatsApp group chats. Paste and summarise.",
+    prompt:"Every weekday evening, summarise my chat threads. Here they are: [paste / export the threads].\n\nFor each thread or channel, give me:\n- What was decided (only actual decisions, not discussion)\n- Action items: who owns what, and by when\n- Anything directed at me that still needs my reply — quote it exactly\n- One line on anything I can safely ignore\n\nSkip greetings, reactions and small talk. If nothing needs me, say “Nothing needs you” at the top so I can stop reading."
+  },
+  {
+    n:"09", cat:"ondemand", when:"30 min before call", title:"Research before the call",
+    desc:"Get a client or meeting brief 30 minutes before you join — who they are, what's new, and smart questions to ask.",
+    give:"The person/company name + what the call is about",
+    get:"A one-page brief you can skim in 3 minutes",
+    tip:"<b>Tip:</b> Run it while you get ready. Walking in prepared changes the whole call.",
+    prompt:"30 minutes before my meeting, research who I'm meeting. Person/company: [name]. The call is about: [purpose]. My role: [your role].\n\nGive me a one-page brief:\n- Who they are and what they do (3 lines max)\n- Recent news, launches or changes worth mentioning\n- Likely priorities or pain points I should be ready for\n- 3 smart questions I can ask\n- Anything to avoid saying or assuming\n\nClearly mark anything you're unsure about instead of presenting it as fact."
+  },
+  {
+    n:"10", cat:"weekly", when:"Sunday · Weekly", title:"Your Sunday newsletter",
+    desc:"Turn the week's work, notes and documents into a newsletter draft — your week, written up while you rest.",
+    give:"Your daily logs (automation 06!) + notes from the week",
+    get:"A ready-to-edit newsletter draft in your voice",
+    tip:"<b>Tip:</b> Pair it with #06 — your daily logs become the raw material automatically.",
+    prompt:"Every Sunday, draft my newsletter from my week. Here are my daily logs and notes: [paste them]. My readers are [who reads it] and my voice is [e.g. honest, warm, learning in public].\n\nStructure it as:\n- A subject line + one-line preview (give me 3 options)\n- What I did this week (the story, not a task list)\n- What I learned (one real lesson, with the moment it clicked)\n- One useful thing for the reader: a prompt, tool or idea they can steal\n- Coming next week (one line)\n\nWrite like a person, not a brand. Short paragraphs. End with a question readers can reply to."
+  }
+];
+
+var cardsEl = document.getElementById("cards");
+var contentsEl = document.getElementById("contents");
+var done = {};
+
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+
+AUTOMATIONS.forEach(function(a, i){
+  var link = document.createElement("a");
+  link.href = "#auto-" + (i+1);
+  link.innerHTML = "<b>" + a.n + "</b>" + esc(a.title);
+  contentsEl.appendChild(link);
+
+  var card = document.createElement("article");
+  card.className = "card";
+  card.id = "auto-" + (i+1);
+  card.setAttribute("data-cat", a.cat);
+  card.innerHTML =
+    '<div class="card-head"><div class="num" aria-hidden="true">' + a.n + '</div>' +
+    '<div class="meta"><span class="when">' + esc(a.when) + '</span>' +
+    "<h3>" + esc(a.title) + "</h3>" +
+    '<p class="desc">' + esc(a.desc) + "</p></div></div>" +
+    '<div class="io"><div><span>You give it</span><p>' + esc(a.give) + '</p></div>' +
+    "<div><span>You get</span><p>" + esc(a.get) + "</p></div></div>" +
+    '<div class="prompt-label"><span>Copy-paste prompt</span>' +
+    '<button class="copy-btn" type="button" data-copy="' + i + '">Copy prompt</button></div>' +
+    "<pre>" + esc(a.prompt) + "</pre>" +
+    '<div class="card-foot"><p class="tip">' + a.tip + "</p>" +
+    '<button class="done-btn" type="button" data-done="' + i + '" aria-pressed="false">Mark as set up</button></div>';
+  cardsEl.appendChild(card);
+});
+
+var toastTimer = null;
+function toast(msg){
+  var t = document.getElementById("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ t.classList.remove("show"); }, 2600);
+}
+
+function copyText(text, okMsg){
+  function fallback(){
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand("copy"); toast(okMsg); }
+    catch(e){ toast("Copy didn't work here — long-press the prompt to copy it."); }
+    document.body.removeChild(ta);
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(function(){ toast(okMsg); }, fallback);
+  } else { fallback(); }
+}
+
+function allPromptsText(){
+  var out = "10 BORING TASKS TO AUTOMATE WITH AI — THE FULL WORKFLOW\nBy Palak Otwani (@palakotwani_)\nClaude + ChatGPT · Replace every [bracket] with your details.\n";
+  AUTOMATIONS.forEach(function(a){
+    out += "\n\n========================================\n" + a.n + " · " + a.title.toUpperCase() + "  (" + a.when + ")\n========================================\n" + a.desc + "\n\nPROMPT:\n" + a.prompt + "\n";
+  });
+  out += "\n\n— Follow @palakotwani_ on Instagram for Part 2.\n";
+  return out;
+}
+
+document.addEventListener("click", function(e){
+  var copyBtn = e.target.closest("[data-copy]");
+  if (copyBtn){
+    var a = AUTOMATIONS[Number(copyBtn.getAttribute("data-copy"))];
+    copyText(a.prompt, "Prompt " + a.n + " copied — paste it into Claude or ChatGPT.");
+    copyBtn.textContent = "Copied ✓";
+    copyBtn.classList.add("copied");
+    setTimeout(function(){ copyBtn.textContent = "Copy prompt"; copyBtn.classList.remove("copied"); }, 2200);
+    return;
+  }
+  var doneBtn = e.target.closest("[data-done]");
+  if (doneBtn){
+    var i = Number(doneBtn.getAttribute("data-done"));
+    done[i] = !done[i];
+    var card = document.getElementById("auto-" + (i+1));
+    card.classList.toggle("done", !!done[i]);
+    doneBtn.setAttribute("aria-pressed", done[i] ? "true" : "false");
+    doneBtn.textContent = done[i] ? "Set up ✓" : "Mark as set up";
+    var count = Object.keys(done).filter(function(k){ return done[k]; }).length;
+    document.getElementById("progressText").textContent = count + " / 10 set up";
+    document.getElementById("progressBar").style.width = (count * 10) + "%";
+    if (count === 10) toast("All 10 set up. Your week runs itself now.");
+    else if (done[i]) toast(count + " of 10 done — " + (10 - count) + " to go.");
+    return;
+  }
+  var chip = e.target.closest("[data-filter]");
+  if (chip){
+    var f = chip.getAttribute("data-filter");
+    document.querySelectorAll("[data-filter]").forEach(function(c){
+      c.setAttribute("aria-pressed", c === chip ? "true" : "false");
+    });
+    document.querySelectorAll(".card").forEach(function(card){
+      card.classList.toggle("hidden", f !== "all" && card.getAttribute("data-cat") !== f);
+    });
+  }
+});
+
+document.getElementById("copyAll").addEventListener("click", function(){
+  copyText(allPromptsText(), "All 10 prompts copied.");
+});
+
+document.getElementById("downloadAll").addEventListener("click", function(){
+  var blob = new Blob([allPromptsText()], {type:"text/plain;charset=utf-8"});
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement("a");
+  a.href = url;
+  a.download = "10-automations-workflow-palakotwani.txt";
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  setTimeout(function(){ URL.revokeObjectURL(url); }, 4000);
+  toast("Downloaded — all 10 prompts in one file.");
+});
+</script>
+</body>
+</html>
