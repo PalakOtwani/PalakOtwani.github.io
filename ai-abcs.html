@@ -339,6 +339,37 @@ section.content-section {
   color: var(--gold);
 }
 
+/* INTERACTIVE: MYTH VS FACT, QUIZ, POLL, WATCH */
+.interactive { padding: 0 0 100px; }
+.flip-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
+.flip-card { background: var(--card); border: 1px solid var(--line); padding: 28px; min-height: 230px; }
+.flip-card h3 { font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 500; margin: 14px 0 10px; }
+.flip-card p { color: var(--muted); font-size: 13px; }
+.flip-card .fact { display: none; }
+.flip-card.flipped .myth { display: none; }
+.flip-card.flipped .fact { display: block; }
+.flip-btn { display: inline-block; margin-top: 16px; background: var(--cream); color: #211e18; border: none; padding: 10px 16px; border-radius: 5px; font-size: 12px; font-weight: 700; cursor: pointer; font-family: 'DM Sans', sans-serif; }
+.quiz-q { background: var(--card); border: 1px solid var(--line); padding: 26px; margin-bottom: 15px; }
+.quiz-q h3 { font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 500; margin-bottom: 14px; }
+.quiz-q button { display: block; width: 100%; text-align: left; background: transparent; color: var(--cream); border: 1px solid var(--line); padding: 12px 14px; margin-top: 8px; border-radius: 5px; font-size: 13px; cursor: pointer; font-family: 'DM Sans', sans-serif; }
+.quiz-q button.correct { border-color: var(--gold); background: #2a2619; }
+.quiz-q button.wrong { opacity: 0.5; }
+.quiz-q .feedback { display: none; color: var(--gold); font-size: 13px; margin-top: 12px; }
+.quiz-q.answered .feedback { display: block; }
+.quiz-score { font-family: 'Playfair Display', serif; font-size: 24px; color: var(--gold); margin-top: 18px; }
+.poll { background: var(--cream); color: var(--ink); border-radius: 5px; padding: 35px; }
+.poll h3 { font-family: 'Playfair Display', serif; font-size: 26px; font-weight: 500; margin-bottom: 8px; }
+.poll p { font-size: 13px; color: #5c5344; }
+.poll button { display: block; width: 100%; text-align: left; background: #fff; color: var(--ink); border: 1px solid #c7bba3; padding: 14px; margin-top: 10px; border-radius: 5px; font-size: 13px; cursor: pointer; font-family: 'DM Sans', sans-serif; }
+.poll .poll-note { font-size: 11px; margin-top: 14px; }
+.watch-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; align-items: start; }
+.reel-cover { display: block; position: relative; text-decoration: none; }
+.reel-cover img { width: 100%; display: block; border-radius: 8px; }
+.reel-cover .play { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 64px; height: 64px; border-radius: 50%; background: var(--cream); color: #211e18; font-size: 24px; line-height: 64px; text-align: center; }
+.reel-cover .cap { display: block; margin-top: 10px; font-size: 11px; letter-spacing: 1.5px; color: var(--gold); text-align: center; }
+.lesson .status a, a.status { color: var(--gold); }
+@media (max-width: 700px) { .flip-grid, .watch-grid { grid-template-columns: 1fr; } }
+
 /* FOOTER */
 
 footer {
@@ -397,8 +428,8 @@ footer a {
 
 <header>
   <div class="container header-inner">
-    <a class="brand" href="index.html">PALAK OTWANI.</a>
-    <a class="back-link" href="index.html">← Back to the library</a>
+    <a class="brand" href="https://palakotwani.github.io/">PALAK OTWANI.</a>
+    <a class="back-link" href="https://palakotwani.github.io/">Back to the library</a>
   </div>
 </header>
 
@@ -422,7 +453,7 @@ footer a {
 
   <!-- WHAT IS AI -->
 
-  <section class="container">
+  <section class="container" id="what-is-ai">
     <div class="intro">
       <div>
         <div class="eyebrow">01 / START HERE</div>
@@ -450,7 +481,7 @@ footer a {
 
   <!-- AI, ML AND DEEP LEARNING -->
 
-  <section class="content-section container">
+  <section class="content-section container" id="layers">
     <div class="eyebrow">02 / THE BIG PICTURE</div>
     <h2 class="section-heading">AI has layers. Let's meet them.</h2>
     <p class="section-description">
@@ -630,7 +661,7 @@ footer a {
         <p>
           Understand the big picture before getting into the details.
         </p>
-        <div class="status">START HERE</div>
+        <a class="status" href="#what-is-ai">START HERE — READ IT ABOVE</a>
       </article>
 
       <article class="lesson">
@@ -639,7 +670,7 @@ footer a {
         <p>
           Understand how these three connected concepts differ.
         </p>
-        <div class="status">EXPLORE ABOVE</div>
+        <a class="status" href="#layers">EXPLORE ABOVE — AI, ML, DEEP LEARNING</a>
       </article>
 
       <article class="lesson">
@@ -663,16 +694,163 @@ footer a {
     </div>
   </section>
 
+
+  <!-- MYTH VS FACT -->
+  <section class="content-section container interactive" id="myth-fact">
+    <div class="eyebrow">06 / MYTH VS FACT</div>
+    <h2 class="section-heading">Three myths, straight from this page.</h2>
+    <p class="section-description">Tap a card to flip it and see the fact, taken from the sections above.</p>
+    <div class="flip-grid">
+      <article class="flip-card">
+        <span class="number" style="color:var(--gold); font-size:11px; letter-spacing:1.5px;">MYTH 01</span>
+        <div class="myth"><h3>AI is magic.</h3><p>It just knows things, somehow.</p></div>
+        <div class="fact"><h3>Fact: AI is not magic.</h3><p>AI works through data, trained models and processes that help computers perform specific tasks. A model learns patterns from data during training, then processes your prompt and produces an output.</p></div>
+        <button class="flip-btn" type="button">Tap to flip</button>
+      </article>
+      <article class="flip-card">
+        <span class="number" style="color:var(--gold); font-size:11px; letter-spacing:1.5px;">MYTH 02</span>
+        <div class="myth"><h3>AI, Machine Learning and Deep Learning all mean the same thing.</h3><p>Three names for one idea.</p></div>
+        <div class="fact"><h3>Fact: they are connected, but different.</h3><p>AI is the broad field. Machine Learning is a branch of AI where systems learn patterns from data. Deep Learning is a type of machine learning that uses multi-layered artificial neural networks.</p></div>
+        <button class="flip-btn" type="button">Tap to flip</button>
+      </article>
+      <article class="flip-card">
+        <span class="number" style="color:var(--gold); font-size:11px; letter-spacing:1.5px;">MYTH 03</span>
+        <div class="myth"><h3>AI appeared overnight.</h3><p>It came out of nowhere in 2022.</p></div>
+        <div class="fact"><h3>Fact: the ideas are decades old.</h3><p>The term took shape at Dartmouth in 1956, the Transformer paper came in 2017, and ChatGPT entered public conversation in 2022. The tools feel new; the ideas have been developing for decades.</p></div>
+        <button class="flip-btn" type="button">Tap to flip</button>
+      </article>
+    </div>
+  </section>
+
+  <!-- QUIZ -->
+  <section class="content-section container interactive" id="quiz">
+    <div class="eyebrow">07 / CHECK YOURSELF</div>
+    <h2 class="section-heading">A quick quiz, from this page.</h2>
+    <p class="section-description">Five questions. Every answer is in the sections above.</p>
+    <div id="quiz-box">
+      <div class="quiz-q" data-answer="0">
+        <h3>1. What is AI?</h3>
+        <button type="button">A broad field of computer science focused on systems that perform tasks needing human-like intelligence</button>
+        <button type="button">A single app on your phone</button>
+        <button type="button">A type of computer hardware</button>
+        <p class="feedback">Right — AI is the broad field, and Machine Learning and Deep Learning are ideas inside it.</p>
+      </div>
+      <div class="quiz-q" data-answer="2">
+        <h3>2. Which of these is a type of Machine Learning?</h3>
+        <button type="button">A prompt</button>
+        <button type="button">An output</button>
+        <button type="button">Deep Learning</button>
+        <p class="feedback">Right — Deep Learning is a type of machine learning that uses multi-layered neural networks.</p>
+      </div>
+      <div class="quiz-q" data-answer="1">
+        <h3>3. What does a model learn during training?</h3>
+        <button type="button">Your passwords</button>
+        <button type="button">Patterns and relationships from data</button>
+        <button type="button">How to switch itself off</button>
+        <p class="feedback">Right — during training, a model is exposed to data and learns patterns that help it perform a task.</p>
+      </div>
+      <div class="quiz-q" data-answer="1">
+        <h3>4. In which year did the Transformer paper come?</h3>
+        <button type="button">1956</button>
+        <button type="button">2017</button>
+        <button type="button">2022</button>
+        <p class="feedback">Right — 2017. The Transformer became foundational to many modern language models.</p>
+      </div>
+      <div class="quiz-q" data-answer="2">
+        <h3>5. In which year did ChatGPT enter public conversation?</h3>
+        <button type="button">1956</button>
+        <button type="button">2017</button>
+        <button type="button">2022</button>
+        <p class="feedback">Right — 2022, when generative AI reached a much wider audience.</p>
+      </div>
+    </div>
+    <p class="quiz-score" id="quiz-score"></p>
+  </section>
+
+  <!-- POLL -->
+  <section class="content-section container interactive" id="poll">
+    <div class="poll">
+      <h3>What should I explain next?</h3>
+      <p>Both are coming up in the learning path above. Your vote decides the order.</p>
+      <button type="button" data-poll="llms">What are LLMs?</button>
+      <button type="button" data-poll="encounter">Where do we encounter AI?</button>
+      <p id="poll-result"></p>
+      <p class="poll-note">Your vote is stored only in this browser, on your device. It is not sent anywhere.</p>
+    </div>
+  </section>
+
+  <!-- WATCH -->
+  <section class="content-section container interactive" id="watch">
+    <div class="eyebrow">08 / WATCH</div>
+    <h2 class="section-heading">AI ABCs in action: Vibe Coding.</h2>
+    <p class="section-description">If you don&rsquo;t know vibe coding, you&rsquo;re living under a rock. Three steps: get the brief first, build ONE screen only, one piece at a time. Comment VIBE on the reel and I&rsquo;ll send you the guide.</p>
+    <div class="watch-grid">
+      <a class="reel-cover" href="https://www.instagram.com/reel/DhS7cYGKcZY/"><img src="vibe-coding-cover.webp" alt="Beginner's guide to vibe coding"><span class="play">&#9654;</span><span class="cap">VIBE CODING — WATCH THE REEL</span></a>
+      <div>
+        <p style="color:var(--muted); font-size:14px;">The guide behind this reel covers the same three steps, with a copy-paste prompt under each one. It is sent by DM to everyone who comments VIBE.</p>
+        <p style="margin-top:18px;"><a href="https://www.instagram.com/reel/DhS7cYGKcZY/" style="color:var(--gold); border-bottom:1px solid var(--gold); padding-bottom:2px;">Watch on Instagram</a></p>
+      </div>
+    </div>
+  </section>
+
 </main>
 
 <footer>
   <div class="container">
     <p>A LITTLE BIT OF EVERYTHING. ALWAYS LEARNING.</p>
     <p style="margin-top:10px;">
-      <a href="index.html">PALAK OTWANI</a> · © 2026
+      <a href="https://www.instagram.com/palakotwani_/">INSTAGRAM</a> · <a href="https://www.threads.net/@palakotwani_">THREADS</a> · <a href="https://github.com/PalakOtwani">GITHUB</a> · CONTACT — otwanipalak09@gmail.com
+    </p>
+    <p style="margin-top:10px;">
+      <a href="https://palakotwani.github.io/">PALAK OTWANI</a> · © 2026
     </p>
   </div>
 </footer>
 
+<script>
+document.querySelectorAll('.flip-btn').forEach(function (btn) {
+  btn.addEventListener('click', function () {
+    var card = btn.closest('.flip-card');
+    card.classList.toggle('flipped');
+    btn.textContent = card.classList.contains('flipped') ? 'Tap to flip back' : 'Tap to flip';
+  });
+});
+var score = 0, answered = 0, total = 5;
+document.querySelectorAll('.quiz-q').forEach(function (q) {
+  var correct = parseInt(q.getAttribute('data-answer'), 10);
+  var btns = q.querySelectorAll('button');
+  btns.forEach(function (btn, i) {
+    btn.addEventListener('click', function () {
+      if (q.classList.contains('answered')) return;
+      q.classList.add('answered');
+      answered += 1;
+      if (i === correct) { btn.classList.add('correct'); score += 1; }
+      else { btn.classList.add('wrong'); btns[correct].classList.add('correct'); }
+      if (answered === total) {
+        document.getElementById('quiz-score').textContent = 'Your score: ' + score + ' out of ' + total + '.';
+      }
+    });
+  });
+});
+var pollKey = 'palak-ai-abcs-poll';
+function renderPoll() {
+  var votes = { llms: 0, encounter: 0 };
+  try { votes = JSON.parse(localStorage.getItem(pollKey) || '{"llms":0,"encounter":0}'); } catch (e) {}
+  var totalVotes = votes.llms + votes.encounter;
+  var el = document.getElementById('poll-result');
+  if (totalVotes === 0) { el.textContent = 'No votes yet — yours could be the first.'; return; }
+  el.textContent = 'So far in this browser: What are LLMs? ' + votes.llms + ' · Where do we encounter AI? ' + votes.encounter + '.';
+}
+document.querySelectorAll('[data-poll]').forEach(function (btn) {
+  btn.addEventListener('click', function () {
+    var votes = { llms: 0, encounter: 0 };
+    try { votes = JSON.parse(localStorage.getItem(pollKey) || '{"llms":0,"encounter":0}'); } catch (e) {}
+    votes[btn.getAttribute('data-poll')] += 1;
+    try { localStorage.setItem(pollKey, JSON.stringify(votes)); } catch (e) {}
+    renderPoll();
+  });
+});
+renderPoll();
+</script>
 </body>
 </html>

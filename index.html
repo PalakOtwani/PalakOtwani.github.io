@@ -96,6 +96,8 @@ nav a:hover { color: var(--gold); }
 
 .hero h1 em { font-weight: 500; }
 
+.hero-photo { margin: 30px auto 0; }
+.hero-photo img { width: 100%; max-width: 320px; height: auto; display: block; margin: 0 auto; }
 .hero p {
   color: var(--muted);
   letter-spacing: 1px;
@@ -111,6 +113,9 @@ nav a:hover { color: var(--gold); }
   margin: 30px 0;
 }
 
+.filters span { cursor: pointer; }
+.filters span.active { background: var(--cream); color: #211e18; border-color: var(--cream); }
+.collection.hidden { display: none; }
 .filters span {
   border: 1px solid var(--line);
   border-radius: 30px;
@@ -207,6 +212,11 @@ nav a:hover { color: var(--gold); }
   min-height: 42px;
 }
 
+.filter-count { text-align: center; color: var(--muted); font-size: 11px; letter-spacing: 1px; margin: -18px 0 30px; }
+.reel-cover { display: block; position: relative; text-decoration: none; }
+.reel-cover img { width: 100%; display: block; border-radius: 8px; }
+.reel-cover .play { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 64px; height: 64px; border-radius: 50%; background: var(--cream); color: #211e18; font-size: 24px; line-height: 64px; text-align: center; }
+.reel-cover .cap { display: block; margin-top: 10px; font-size: 12px; letter-spacing: 1px; color: #211e18; text-align: center; }
 .collection a {
   color: var(--cream);
   font-size: 12px;
@@ -260,11 +270,11 @@ footer p {
   </div>
 
   <nav>
-    <a href="#archive">01 / ARCHIVE</a>
-    <a href="#ai">02 / AI LIBRARY</a>
-    <a href="#essays">03 / ESSAYS</a>
-    <a href="#collections">04 / COLLECTIONS</a>
-    <a href="#about">05 / ABOUT</a>
+    <a href="https://palakotwani.github.io/archive.html">01 / ARCHIVE</a>
+    <a href="https://palakotwani.github.io/ai-abcs.html">02 / AI LIBRARY</a>
+    <a href="https://palakotwani.github.io/archive.html#essays">03 / FINE PRINT</a>
+    <a href="https://palakotwani.github.io/10-automations-workflow.html">04 / START HERE</a>
+    <a href="https://www.instagram.com/reel/DhS7cYGKcZY/">05 / WATCH</a>
   </nav>
 </header>
 
@@ -280,16 +290,18 @@ footer p {
     Exploring a <em>little bit of it.</em>
   </h1>
   <p>AI, LAW, LIFESTYLE, FITNESS, IDEAS AND EVERYTHING IN BETWEEN.</p>
+  <figure class="hero-photo"><img src="palak.jpg" alt="Palak Otwani"></figure>
 </section>
 
 <div class="filters">
-  <span>ALL ARCHIVES</span>
-  <span>01 / AI & SYSTEMS</span>
-  <span>02 / LAW & ETHICS</span>
-  <span>03 / LIFESTYLE</span>
-  <span>04 / HEALTH & FITNESS</span>
-  <span>05 / FIELD NOTES</span>
+  <span data-filter="all" class="active">ALL ARCHIVES</span>
+  <span data-filter="ai">01 / AI & SYSTEMS</span>
+  <span data-filter="law">02 / LAW & ETHICS</span>
+  <span data-filter="lifestyle">03 / LIFESTYLE</span>
+  <span data-filter="fitness">04 / HEALTH & FITNESS</span>
+  <span data-filter="notes">05 / FIELD NOTES</span>
 </div>
+<p class="filter-count" id="filter-count">Showing 6 of 6</p>
 
 <section class="featured" id="ai">
   <div class="feature-main">
@@ -300,7 +312,7 @@ footer p {
       A foundational, human-centred introduction to AI,
       language models and everyday augmentation.
     </p>
-    <a href="#collections" class="read">Explore AI Library ↗</a>
+    <a href="https://palakotwani.github.io/ai-abcs.html" class="read">Explore AI Library</a>
   </div>
 
   <div class="feature-side">
@@ -313,51 +325,98 @@ footer p {
 
 <section class="collections" id="collections">
 
-  <div class="collection">
+  <div class="collection" data-cat="ai">
     <h3>01 / AI Resources</h3>
     <p>Curated AI tools, courses, research and resources worth exploring.</p>
-    <a href="#ai">Explore Resources ↗</a>
+    <a href="https://palakotwani.github.io/ai-abcs.html">Explore Resources</a>
   </div>
 
-  <div class="collection">
+  <div class="collection" data-cat="ai">
     <h3>02 / Prompt Library</h3>
     <p>Practical prompts, workflows and experiments with AI.</p>
-    <a href="#ai">Explore Prompts ↗</a>
+    <a href="https://palakotwani.github.io/10-automations-workflow.html">Explore Prompts</a>
   </div>
 
-  <div class="collection">
+  <div class="collection" data-cat="ai">
     <h3>03 / Tool Guides</h3>
     <p>Hands-on tutorials and guides to tools I explore and use.</p>
-    <a href="#ai">Browse Guides ↗</a>
+    <a href="https://palakotwani.github.io/archive.html">Browse Guides</a>
   </div>
 
-  <div class="collection" id="essays">
+  <div class="collection" data-cat="law">
     <h3>04 / The Fine Print</h3>
     <p>Exploring the intersection of law, technology, policy and society.</p>
-    <a href="#essays">Read Essays ↗</a>
+    <a href="https://palakotwani.github.io/archive.html#essays">Read Essays</a>
   </div>
 
-  <div class="collection">
-    <h3>05 / Lifestyle & Fitness</h3>
+  <div class="collection" data-cat="lifestyle fitness">
+    <h3>05 / Lifestyle &amp; Fitness</h3>
     <p>Fitness, everyday discoveries, routines and personal experiments.</p>
-    <a href="#about">Explore More ↗</a>
+    <a href="https://www.instagram.com/palakotwani_/">Explore More</a>
   </div>
 
-  <div class="collection">
+  <div class="collection" data-cat="notes">
     <h3>06 / Field Notes</h3>
     <p>Ideas, observations, things I'm learning and everything in between.</p>
-    <a href="#about">Read Notes ↗</a>
+    <a href="https://www.threads.net/@palakotwani_">Read Notes</a>
   </div>
 
+</section>
+
+
+<section class="featured" id="start-here">
+  <div class="feature-main">
+    <div class="eyebrow">START HERE · COPY-PASTE READY</div>
+    <h2>10 boring tasks to automate with AI</h2>
+    <p>All 10 prompts, ready to copy into Claude or ChatGPT. Start with #01, #04 and #06 this week.</p>
+    <a href="https://palakotwani.github.io/10-automations-workflow.html" class="read">Get the 10 automations</a>
+  </div>
+  <div class="feature-side">
+    <div class="eyebrow">START HERE · FEATURED GUIDE</div>
+    <p>&ldquo;Curiosity is a wonderful place to begin.&rdquo;</p>
+    <div class="eyebrow">AI · ONE CONCEPT · DAILY</div>
+  </div>
+</section>
+
+<section class="featured" id="watch">
+  <div class="feature-main">
+    <div class="eyebrow">WATCH · AI ABCS</div>
+    <h2>Vibe Coding</h2>
+    <p>If you don&rsquo;t know vibe coding, you&rsquo;re living under a rock. Three steps: get the brief first, build ONE screen only, one piece at a time. Comment VIBE on the reel and I&rsquo;ll send you the guide.</p>
+    <a href="https://www.instagram.com/reel/DhS7cYGKcZY/" class="read">Watch the reel</a>
+  </div>
+  <div class="feature-side">
+    <a class="reel-cover" href="https://www.instagram.com/reel/DhS7cYGKcZY/"><img src="vibe-coding-cover.webp" alt="Beginner's guide to vibe coding"><span class="play">&#9654;</span><span class="cap">VIBE CODING — WATCH THE REEL</span></a>
+  </div>
 </section>
 
 <footer>
   <div class="footer-title">
     A LITTLE BIT OF EVERYTHING. ALWAYS LEARNING.
   </div>
+  <p><a href="https://www.instagram.com/palakotwani_/">INSTAGRAM</a> · <a href="https://www.threads.net/@palakotwani_">THREADS</a> · <a href="https://github.com/PalakOtwani">GITHUB</a> · CONTACT — otwanipalak09@gmail.com</p>
   <p>PALAK OTWANI © 2026 · BUILT WITH GITHUB PAGES</p>
 </footer>
 
 </div>
+<script>
+var pills = document.querySelectorAll('.filters span');
+var cards = document.querySelectorAll('.collection');
+pills.forEach(function (pill) {
+  pill.addEventListener('click', function () {
+    pills.forEach(function (p) { p.classList.remove('active'); });
+    pill.classList.add('active');
+    var f = pill.getAttribute('data-filter');
+    var shown = 0;
+    cards.forEach(function (card) {
+      var cats = (card.getAttribute('data-cat') || '').split(' ');
+      var show = f === 'all' || cats.indexOf(f) !== -1;
+      card.classList.toggle('hidden', !show);
+      if (show) shown += 1;
+    });
+    document.getElementById('filter-count').textContent = 'Showing ' + shown + ' of ' + cards.length;
+  });
+});
+</script>
 </body>
 </html>
